@@ -1,22 +1,47 @@
-# 🤖 設計實驗室 ｜ AI 設計部門 Skill
-A multi-role AI design team skill for research, planning, scripting, design, and content production.
+# AI 設計部門 ｜ AI Design Team Skills
+
+A multi-role AI design team skill pack for research, planning, scripting, design, and content production.
+
 > 由設計實驗室 @pb_design_lab 專為內容創作者打造的 Claude AI 虛擬團隊，10 個專業角色分工協作，涵蓋從業配分析、內容企劃、腳本撰寫到社群發布的完整製作流程。
 
 ---
 
-## 📖 這是什麼？
+## 安裝 Installation
 
-這套 Skill Pack 把 Claude 變成一個完整的**內容製作團隊**。每個 Skill 就是一個有專業角色定位、工作流程和輸出格式的 AI 成員。你可以根據任務需要，呼叫對應的角色來處理：
+透過 [skills.sh](https://skills.sh) 生態系的 CLI 工具安裝。
 
-- 收到業配邀請？→ **Brief 解析師** 幫你拆解需求與風險
-- 要研究一個 AI 工具？→ **AI 研究員** 幫你做功課
-- 想發想影片切角？→ **內容企劃** 給你 3-5 個方向
-- 腳本寫不出來？→ **腳本文案** 直接寫出可以唸的逐字稿
-- 不知道要做什麼？→ **創意總監** 幫你判斷任務並分派工作
+### 安裝全部 Skill
+
+```bash
+npx skills add jacky97s/ai-design-team
+```
+
+### 安裝特定 Skill
+
+```bash
+# 使用 @ 語法
+npx skills add jacky97s/ai-design-team@creative-director
+npx skills add jacky97s/ai-design-team@brief-analyst
+npx skills add jacky97s/ai-design-team@ai-researcher
+
+# 使用 --skill 旗標
+npx skills add jacky97s/ai-design-team --skill creative-director
+npx skills add jacky97s/ai-design-team --skill content-planner --skill script-writer
+
+# 安裝到特定 agent
+npx skills add jacky97s/ai-design-team --skill brand-design -a claude-code
+npx skills add jacky97s/ai-design-team -a claude-code -a cursor
+
+# 預覽可安裝的 Skill
+npx skills add jacky97s/ai-design-team --list
+
+# 跳過確認提示
+npx skills add jacky97s/ai-design-team@creative-director -g -y
+```
 
 ---
 
-## 👥 團隊成員
+## 團隊成員
 
 | 角色 | Skill 名稱 | 核心職責 | 何時呼叫 |
 |------|-----------|---------|---------|
@@ -33,7 +58,7 @@ A multi-role AI design team skill for research, planning, scripting, design, and
 
 ---
 
-## 🔄 常見工作流程
+## 常見工作流程
 
 ### AI 工具業配影片（完整流程）
 
@@ -66,35 +91,29 @@ A multi-role AI design team skill for research, planning, scripting, design, and
 
 ---
 
-## 🛠️ 環境需求
-
-### 必要條件
-- [Claude.ai](https://claude.ai) 帳號（建議 Pro 方案，取得更長上下文與更多功能）
-
-### 建議整合（可選）
-以下 MCP 連結可以讓對應 Skill 直接操作外部工具，讓工作流程更順暢：
-
-| MCP 服務 | 連結後可做什麼 | 相關 Skill |
-|---------|-------------|-----------|
-| Gmail | 直接讀取業配邀請信件 | `brief-analyst` |
-| Google Calendar | 自動建立拍攝日程與交件提醒 | `project-manager` |
-| Notion | 建立任務資料庫、追蹤案件進度 | `project-manager` |
-| Canva | 直接生成設計稿並匯出 | `marketing-materials`, `brand-design` |
-| Figma | 讀取設計系統、取得設計 Token | `brand-design` |
-
-> **沒有 MCP 也完全可以使用** — MCP 整合是加分項目，所有 Skill 在純文字輸出模式下同樣能完整運作。
-
----
-
-## 📁 檔案結構
+## 檔案結構
 
 ```
-ai-design-team-skills/
+ai-design-team/
 ├── README.md
 ├── SETUP.md
+├── SKILL.md                          ← 團隊總覽 Skill（安裝全部時使用）
+├── plugins/
+│   ├── PLUGIN.md                     ← 插件版說明
+│   ├── creative-director.skill
+│   ├── ai-researcher.skill
+│   ├── content-planner.skill
+│   ├── script-writer.skill
+│   ├── video-director.skill
+│   ├── brief-analyst.skill
+│   ├── social-media.skill
+│   ├── brand-design.skill
+│   ├── marketing-materials.skill
+│   └── project-manager.skill
 └── skills/
     ├── creative-director/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/
     ├── ai-researcher/
     │   └── SKILL.md
     ├── content-planner/
@@ -106,32 +125,37 @@ ai-design-team-skills/
     ├── brief-analyst/
     │   └── SKILL.md
     ├── social-media/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/
     ├── brand-design/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/
     ├── marketing-materials/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/
     └── project-manager/
         └── SKILL.md
 ```
 
 ---
 
-## ⚙️ 如何使用
+## MCP 整合（可選）
 
-詳細安裝與設定步驟請見 **[SETUP.md](./SETUP.md)**。
+以下 MCP 連結可以讓對應 Skill 直接操作外部工具：
 
-快速入門：
-1. Clone 這個 repo
-2. 將 `skills/` 資料夾的內容上傳至你的 Claude.ai 自訂 Skill 設定
-3. 開啟新對話，Claude 就會自動根據任務觸發對應角色
-4. 若想指定角色，直接在對話中說明即可（例：「用 content-planner 幫我發想主題」）
+| MCP 服務 | 連結後可做什麼 | 相關 Skill |
+|---------|-------------|-----------|
+| Gmail | 直接讀取業配邀請信件 | `brief-analyst` |
+| Google Calendar | 自動建立拍攝日程與交件提醒 | `project-manager` |
+| Notion | 建立任務資料庫、追蹤案件進度 | `project-manager` |
+| Canva | 直接生成設計稿並匯出 | `marketing-materials`, `brand-design` |
+| Figma | 讀取設計系統、取得設計 Token | `brand-design` |
+
+> **沒有 MCP 也完全可以使用** — 所有 Skill 在純文字輸出模式下同樣能完整運作。
 
 ---
 
-## 🎯 設計原則
-
-這套 Skill Pack 在設計時遵循以下原則：
+## 設計原則
 
 - **角色分工明確**：每個 Skill 只做自己負責的事，不越界
 - **上下游銜接**：每個角色的輸出格式，都是下一個角色需要的輸入格式
@@ -140,23 +164,22 @@ ai-design-team-skills/
 
 ---
 
-## 🗒️ 客製化說明
+## 客製化
 
-以下內容是針對原始作者的個人情境所設定，若你 Fork 這個 Repo，建議根據自己的情況修改：
+以下內容可根據自己的情況修改：
 
-- **內容主軸**：`creative-director` 和 `content-planner` 中提到的「AI工具介紹」「業配合作影片」是原始作者的主要創作類型，可以修改為你的內容方向
-- **語言風格**：`script-writer` 中的台灣口語風格與說話方式可根據個人特色調整
-- **平台優先順序**：`social-media` 中的平台策略可根據你主要經營的平台調整
+- **內容主軸**：`creative-director` 和 `content-planner` 中的創作類型
+- **語言風格**：`script-writer` 中的口語風格與說話方式
+- **平台優先順序**：`social-media` 中的平台策略
 
 ---
 
-## 📄 授權
+## 授權
 
 MIT License — 歡迎自由使用、修改與分享，請保留原始來源說明。
 
 ---
 
-## 🙌 貢獻與回饋
+## 貢獻與回饋
 
 如果你有改進建議，或者做了有用的客製化版本，歡迎開 Issue 或 PR。
-
